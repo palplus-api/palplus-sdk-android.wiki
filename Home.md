@@ -13,9 +13,7 @@
 
  * configure SDK dependencies in build.gradle
   
-   * By Flat Dir Repository
-
-project/build.gradle
+   1. add directory `libs` as a repository in `project/build.gradle`
 ```
 allprojects {
   repositories {
@@ -27,7 +25,7 @@ allprojects {
 }
 ```
 
-project/app/build.gradle
+    2. add dependency in `project/app/build.gradle`
 ```
 dependencies {
   compile(name: 'palplus-sdk-android', ext: 'aar', version: '+')
