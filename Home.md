@@ -20,10 +20,10 @@
     ```
     allprojects {
       repositories {
-	jcenter()
-	flatDir {
-	  dirs 'libs'
-	}
+        jcenter()
+        flatDir {
+          dirs 'libs'
+        }
       }
     }
     ```
@@ -39,34 +39,105 @@
  * Configure AndroidManifest.xml for `project/app`
 
    * INTERNET permission is required.
-   * Add `me.palplus.sdk.InstallReferrerReceiver`. 
+   * Add `me.palplus.sdk.InstallReferrerReceiver`
 
-   ```
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+	```
+	<?xml version="1.0" encoding="utf-8"?>
+	<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+	
+	    <uses-permission android:name="android.permission.INTERNET"/>
+	
+	    <application>
+	        <receiver android:exported="true" android:name="me.palplus.sdk.InstallReferrerReceiver">
+	            <intent-filter>
+	                <action android:name="com.android.vending.INSTALL_REFERRER"/>
+	            </intent-filter>
+	        </receiver>
+	    </application>
+	
+	</manifest>
+	
+	``` 
 
-    <uses-permission android:name="android.permission.INTERNET"/>
+	if you want to use multiple trackers, please refer to the appendix
 
-    <application>
-        <receiver android:exported="true" android:name="me.palplus.sdk.InstallReferrerReceiver">
-            <intent-filter>
-                <action android:name="com.android.vending.INSTALL_REFERRER"/>
-            </intent-filter>
-        </receiver>
-    </application>
+ * Initialization
 
-</manifest>
-
-   ``` 
+   In your application class, init the PalPlus SDK with `PalPlus.init(this)`
+   
+	```
+	public class DemoApp extends Application {
+	  @Override
+	  public void onCreate() {
+	    super.onCreate();
+	    PalPlus.init(this);
+	  }
+	}
+	```
 
 ## Usage
 
- * Board ID
+  * Prepare board ID
+    You can obtain your target forum board id from https://palplus.me/space/
+    e.g. the board id of Selfie board is the last component of the URL: `94be6940-c24b-11e4-84a2-031799f6bc4f` for https://palplus.me/space/global/board/94be6940-c24b-11e4-84a2-031799f6bc4f 
 
- * Open board
+  * Open board
 
- * Post article
+  ```
+  if (PalPlus.getForum().canResolveOpenBoardIntent(boardId)) {
+    startActivity(PalPlus.getForum().createOpenBoardIntent(boardId));
+  } else {
+    // error handling
+  }
+  ```
+
+  * Post article
+
+  ```
+  if (PalPlus.getForum().canResolveCreateArticleIntent(boardId)) {
+    Uri pictureUri = //... , optional local picture URI
+    String title = "hello"; // optional title
+    startActivity(PalPlus.getForum()
+        .createCreateArticleIntent(boardId, pictureUri, title));
+  } else {
+    // error handling
+  }
+  ```
 
 ## Demo
 
-## Appendix: handle multiple install referrer
+Download sample code at https://github.com/palplus-api/palplus-sdk-android-demo
+Don't forget to change the `boardId` to your target board id.
+
+## Appendix
+
+#### How can I use multiple install trackers with the Android library?
+
+Only one `BroadcastReceiver` will be invoked by the Android system for the INSTALL_REFERRER intent, so if you want to install multiple trackers, you have to define your own `BroadcastReceiver` as follows:
+
+```
+import me.palplus.sdk.InstallReferrerReceiver;
+
+public class MultipleInstallTrackersReceiver extends BroadcastReceiver {
+  @Override
+   public void onReceive(Context context, Intent intent) {
+     InstallReferrerReceiver palplus = new InstallReferrerReceiver();
+     palplus.onReceive(context, intent);
+     
+     // call onReceive for other trackers
+   }
+}
+```
+
+In `AndroidManifest.xml`, use your own `MultipleInstallTrackersReceiver` instead of the one provided by Pal+ SDK
+
+```
+<receiver
+  android:name=".MultipleInstallTrackersReceiver"
+  android:exported="true">
+  <intent-filter>
+    <action
+     android:name="com.android.vending.INSTALL_REFERRER" />
+  </intent-filter>
+</receiver>
+```
