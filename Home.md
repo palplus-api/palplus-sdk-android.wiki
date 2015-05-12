@@ -9,8 +9,34 @@
 
  * Download aar
 
- * Modify build.gradle
+ Go to https://github.com/palplus-api/palplus-sdk-android/releases and download the latest aar. The file is `palplus-sdk-android-xx.xx.xx.aar`
+
+ * configure SDK dependencies in build.gradle
+  
+   * By Flat Dir Repository
+
+project/build.gradle
+```
+allprojects {
+  repositories {
+    jcenter()
+    flatDir {
+      dirs 'libs'
+    }
+  }
+}
+```
+
+project/app/build.gradle
+```
+dependencies {
+  compile(name: 'palplus-sdk-android', ext: 'aar', version: '+')
+}
+```
+   
  
+ * install referrer
+
 ## Usage
 
  * Board ID
@@ -20,3 +46,5 @@
  * Post article
 
 ## Demo
+
+## Appendix: handle multiple install referrer
