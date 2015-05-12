@@ -59,7 +59,7 @@
 	
 	``` 
 
-	if you want to use multiple trackers, please refer to the appendix
+	if you want to use multiple trackers, please refer to the [Appendix][1]
 
  * Initialization
 
@@ -141,3 +141,5 @@ In `AndroidManifest.xml`, use your own `MultipleInstallTrackersReceiver` instead
   </intent-filter>
 </receiver>
 ```
+
+[1]: #appendix
