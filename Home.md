@@ -232,6 +232,12 @@ In order for users to open your app after clicking on the message button, you ha
 
 > Note that `android:host` is always `open`, `android:scheme` is composed with your app key in Pal+ developer console
 
+#### Common Messenger API integration error
+ 
+ * 
+
+ * error: `cannot find app by return url`
+
 ## Forum API Usage
 
   * Prepare board ID
