@@ -76,7 +76,7 @@ In order to use Messenger API, you have to register for an **app key** for your 
  
 	* With full feature (including Forum & Messenger integration)
 
-      In your application class, initialize the PalPlus SDK with `PalPlus.init(this, _YOUR_APP_KEY_)`. You have to go to Pal+ developer console to register for an **app key** for you app to use Messenger API. Please refer to [this document](RegisterAppKey) for details.
+      In your application class, initialize the PalPlus SDK with `PalPlus.init(this, _YOUR_APP_KEY_)`. You have to go to Pal+ developer console to register for an **app key** for you app to use Messenger API. Please refer to [Register App Key](RegisterAppKey) for details.
 
 	```
 	public class DemoApp extends Application {
