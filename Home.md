@@ -1,9 +1,20 @@
 # Pal+ SDK
 
+
+## Introduction
+
+Pal+ SDK provides two sets of APIs : 
+
+1. Forum API - Posting article to specific forum board.
+1. Messenger API - Send custom chat messages to Pal+ friends 
+
+In order to use Messenger API, you have to register for an **app key** for your applications in Pal+ developer console. If you only want to use the Forum API, **app key** is not required.
+
 ## Prerequisite
 
  * Android Studio >= 1.1
  * Android SDK >= 2.3.3 (API level 10)
+ * (Optional) Developer Console https://console.palplus.me/developer
 
 ## Installation
 
@@ -61,21 +72,36 @@
 
 	if you want to use multiple trackers, please refer to the [Appendix][1]
 
- * Initialization
+ * SDK Initialization
+ 
+	* With full feature (including Forum & Messenger integration)
 
-   In your application class, init the PalPlus SDK with `PalPlus.init(this)`
-   
+      In your application class, initialize the PalPlus SDK with `PalPlus.init(this, _YOUR_APP_KEY_)`. You have to go to Pal+ developer console to register for an **app key** for you app to use Messenger API. Please refer to [this document](RegisterAppKey) for details.
+
 	```
 	public class DemoApp extends Application {
 	  @Override
 	  public void onCreate() {
 	    super.onCreate();
-	    PalPlus.init(this);
+	    PalPlus.init(this, _YOUR_APP_KEY_);
 	  }
 	}
-	```
+	```    
 
-## Usage
+	* with Forum API only
+
+      In your application class, initialize the PalPlus SDK with `PalPlus.init(this, null)`
+  
+
+## Messenger API Usage
+
+  * Configure App signature in developer console
+  * App startup Connection
+  * Request profile
+  * Request friends
+  * Send custom Message
+
+## Forum API Usage
 
   * Prepare board ID
     You can obtain your target forum board id from https://palplus.me/space/
