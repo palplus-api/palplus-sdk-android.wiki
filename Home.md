@@ -72,7 +72,7 @@ In order to use Messenger API, you have to register for an **app key** for your 
 
 	if you want to use multiple trackers, please refer to the [Appendix][1]
 
-        if you want to send custom messages with actions, please refer to [Send custom Message with actions][2]
+	if you want to send custom messages with actions, please refer to [Send custom Message with actions][2]
 
  * SDK Initialization
  
@@ -192,10 +192,12 @@ PalPlus.getMessenger().sendMessage(friendUid, message,
 
 The custom message is composed of 1 mandatory `notification` and 4 optional parts, including: 
 
-1. text
-1. image: a web URL  
-1. action link: 
-1. action button
+1. text: maximum length is 512
+1. image: a web URL, maximum width and height is 250
+1. action link: clickable link text, will bring user to your app if installed, Google Play otherwise
+1. action button: same as above, will show your app icon defined in Pal+ developer console
+
+![pp message](https://github.com/palplus-api/palplus-sdk-android/blob/master/wiki/ppmessage.png)
 
 Both action link and buttons support additional parameters, which will be passed back to your app when user clicks on them. 
 
