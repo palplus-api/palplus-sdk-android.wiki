@@ -1,0 +1,21 @@
+# Register App Key
+
+### Create new app
+
+1. Go to https://console.palplus.me/developer
+2. Login with your developer account (Please contact support@palplus.me to obtain one)
+3. Click `My apps` => `Create New App`, enter the name of your app
+4. Click `Details...` to App Details to enter the package name of your app
+
+### Generate signature
+
+* Use keytool to generate the sha-1 signature for your app
+
+```
+keytool -exportcert -alias _ALIAS_ -keystore _PATH_TO_YOUR_KEYSTORE_ | openssl sha1 -binary | openssl base64
+```
+
+> fill `_ALIAS_` and `_PATH_TO_YOUR_KEYSTORE_` with the values in your build.gradle signingConfigs
+
+* enter generated signature in the `App Signatures` in App Details
+
