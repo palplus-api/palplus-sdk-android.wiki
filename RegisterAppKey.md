@@ -15,8 +15,8 @@
 keytool -exportcert -alias _ALIAS_ -keystore _PATH_TO_YOUR_KEYSTORE_ | openssl sha1 -binary | openssl base64
 ```
 
-> * You'll be prompted to enter the password of your keystore; If not, the `_PATH_TO_YOUR_KEYSTORE_` is probably wrong
-> * fill `_ALIAS_` and `_PATH_TO_YOUR_KEYSTORE_` with the values in your build.gradle signingConfigs
-> * For debug keystore, the alias is `androiddebugkey`
+> * Fill `_ALIAS_` and `_PATH_TO_YOUR_KEYSTORE_` with the values in your build.gradle signingConfigs
+> * For debug keystore, the alias is `androiddebugkey` and the password is `android`
+> * If you are not prompted to enter the password of your keystore, the `_PATH_TO_YOUR_KEYSTORE_` is probably wrong
 
 * enter generated signature in the `App Signatures` in App Details, you can fill in both your debug and release signatures separated by a space
