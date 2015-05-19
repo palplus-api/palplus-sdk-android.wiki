@@ -130,12 +130,31 @@ class SampleConnectionActivity extends MessengerBaseActivity {
 }
 ```
 
+If you are somehow unable to extend `MessengerBaseActivity`, you can implement your own using `MessengerActivityHelper`. Please refer to the source of `MessengerBaseActivity`.
+
+We also provide a `MessengerConnectButton` with the look and feel of Pal+ for you to use in your app.
+
 #### Request profile
 
+`requestMe()` method returns the nickname and icon of the connected user
+
+```
+  PalPlus.getMessenger().requestMe(new MessengerCallback<PpUser>() {
+      public void done(PpUser user, MessengerException e) {
+          myView.setText(user.getNickname());
+      }
+  });
+```
+
+> `PalPlus.getMessenger()` should be called after `onSessionOpen()` is called
 
 
 #### Request friends
+
+
+
 #### Send custom Message
+
 
 ## Forum API Usage
 
