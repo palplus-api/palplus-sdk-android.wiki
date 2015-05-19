@@ -95,11 +95,15 @@ In order to use Messenger API, you have to register for an **app key** for your 
 
 ## Messenger API Usage
 
-  * Configure App signature in developer console
-  * App startup Connection
-  * Request profile
-  * Request friends
-  * Send custom Message
+####  App startup Connection
+
+In order to use Messenger API, you can extend your activities with `MessengerBaseActivity`, which provides basic integration lifecycle methods. 
+
+`onSessionOpen()` will be called when user has already authorized a
+
+#### Request profile
+#### Request friends
+#### Send custom Message
 
 ## Forum API Usage
 
