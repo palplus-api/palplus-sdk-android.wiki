@@ -136,7 +136,7 @@ We also provide a `MessengerConnectButton` with the look and feel of Pal+ for yo
 
 #### Request profile
 
-`requestMe()` method returns the nickname and icon of the connected user
+`requestMe()` returns the nickname and icon of the connected user
 
 ```
   PalPlus.getMessenger().requestMe(new MessengerCallback<PpUser>() {
@@ -146,15 +146,85 @@ We also provide a `MessengerConnectButton` with the look and feel of Pal+ for yo
   });
 ```
 
-> `PalPlus.getMessenger()` should be called after `onSessionOpen()` is called
+> `PalPlus.getMessenger().requestMe()` should be called after `onSessionOpen()` is called
 
 
 #### Request friends
 
+`requestFriends()` returns a list of friends for the connected user with their nicknames and icons
 
+```
+ PalPlus.getMessenger()
+        .requestFriends(null, 50, new MessengerCallback<PpFriendsResult>() {
+      public void done(PpFriendsResult result, MessengerException e) {
+         //show result in UI
+         this.lastResult = result;
+      }
+  });
+```
+
+To retrieve additional friends, you should pass the result from last request as the first argument of `requestFriends()`
+
+```
+ PalPlus.getMessenger()
+        .requestFriends(this.lastResult, 50, ...);
+```
 
 #### Send custom Message
 
+`sendMessage()` is used to send a custom message to the friends of the connected user. Below is a simple example to send the text "hello" to a specific user.
+
+```
+String friendUid = ppFriend.getUid();
+PpMessage message = new PpMessageBuilder()
+                        .setNotification("hello notice")
+                        .setText("hello")
+                        .build();
+PalPlus.getMessenger().sendMessage(friendUid, message,
+   new MessengerCallback<PpSendMessageResult>() {
+      // notify user of the result 
+   });
+```
+
+The custom message is composed of 1 mandatory `notification` and 4 optional parts, including: 
+
+1. text
+1. image: a web URL  
+1. action link: 
+1. action button
+
+Both action link and buttons support additional parameters, which will be passed back to your app when user clicks on them. 
+
+```
+// a sample action pass `coin=100&user=john` back to app after user click on message. 
+
+PpMessageActionParams actionParams = 
+    new PpMessageActionParams().withExecuteParam("coin=100&user=john");
+
+PpMessage message = new PpMessageBuilder()
+                        .setNotification("hello notice")
+                        .setAppButton("Open daily gift", actionParams);
+                        .build();
+PalPlus.getMessenger().sendMessage(friendUid, message, callback)
+```
+
+In order for users to open your app after clicking on the message button, you have to define a component in `AndroidManifest.xml` to receive an `Intent` triggered by Pal+
+
+```
+        <activity android:name=".SampleActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <!-- android:scheme is ('palplus-sdk-' + _YOUR_APP_KEY_) -->
+                <data android:host="open"
+                      android:scheme="palplus-sdk-494c81669a4d3cccb906"/>
+            </intent-filter>
+        </activity>
+```
+
+> Note that `android:host` is always `open`, `android:scheme` is composed with your app key in Pal+ developer console
 
 ## Forum API Usage
 
