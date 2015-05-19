@@ -97,11 +97,43 @@ In order to use Messenger API, you have to register for an **app key** for your 
 
 ####  App startup Connection
 
-In order to use Messenger API, you can extend your activities with `MessengerBaseActivity`, which provides basic integration lifecycle methods. 
+In order to use Messenger API, the user has to connect your app with their Pal+ profile. You can extend your activities with `MessengerBaseActivity`, which provides basic integration lifecycle methods. Call `connect()` method to ask for user's authorization.
 
-`onSessionOpen()` will be called when user has already authorized a
+```
+class SampleConnectionActivity extends MessengerBaseActivity {
+  protected void onBaseCreate(final Bundle savedInstanceState) {
+    findViewById(R.id.connectButton).setOnClickListener(new OnClickListener() {
+      @Override
+      public void onClick(final View v) {
+        connect();
+      }
+    });
+  }
+}
+```
+
+After the user accepts your app's request to connect Pal+, `onSessionOpen()` will be called.
+
+```
+class SampleConnectionActivity extends MessengerBaseActivity {
+
+  public void onSessionOpen() {
+     // will be called when user authorized your app 
+     // access to one's account and friends info using PalPlus.getMessenger()
+  }
+
+  public void onSessionClose() {
+     // will be called when user disconnected your app from Pal+
+     // your should redirect user back to the connect screen
+  }
+
+}
+```
 
 #### Request profile
+
+
+
 #### Request friends
 #### Send custom Message
 
