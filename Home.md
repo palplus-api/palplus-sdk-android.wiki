@@ -72,6 +72,8 @@ In order to use Messenger API, you have to register for an **app key** for your 
 
 	if you want to use multiple trackers, please refer to the [Appendix][1]
 
+        if you want to send custom messages with actions, please refer to [Send custom Message with actions][2]
+
  * SDK Initialization
  
 	* With full feature (including Forum & Messenger integration)
@@ -186,6 +188,8 @@ PalPlus.getMessenger().sendMessage(friendUid, message,
    });
 ```
 
+#### Send custom Message with actions
+
 The custom message is composed of 1 mandatory `notification` and 4 optional parts, including: 
 
 1. text
@@ -294,3 +298,4 @@ In `AndroidManifest.xml`, use your own `MultipleInstallTrackersReceiver` instead
 ```
 
 [1]: #appendix
+[2]: #send-custom-message-with-actions
