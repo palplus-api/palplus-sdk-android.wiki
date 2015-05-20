@@ -217,17 +217,17 @@ PalPlus.getMessenger().sendMessage(friendUid, message, callback)
 In order for users to open your app after clicking on the message button, you have to define a component in `AndroidManifest.xml` to receive an `Intent` triggered by Pal+
 
 ```
-        <activity android:name=".SampleActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
+<activity android:name=".SampleActivity">
+   <intent-filter>
+      <action android:name="android.intent.action.VIEW"/>
+      <category android:name="android.intent.category.DEFAULT"/>
+      <category android:name="android.intent.category.BROWSABLE"/>
 
-                <!-- android:scheme is ('palplus-sdk-' + _YOUR_APP_KEY_) -->
-                <data android:host="open"
-                      android:scheme="palplus-sdk-494c81669a4d3cccb906"/>
-            </intent-filter>
-        </activity>
+      <!-- android:scheme is ('palplus-sdk-' + _YOUR_APP_KEY_) -->
+      <data android:host="open"
+            android:scheme="palplus-sdk-494c81669a4d3cccb906"/>
+   </intent-filter>
+</activity>
 ```
 
 > Note that `android:host` is always `open`, `android:scheme` is composed with your app key in Pal+ developer console
