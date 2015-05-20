@@ -72,7 +72,7 @@ In order to use Messenger API, you have to register for an **app key** for your 
 
 	if you want to use multiple trackers, please refer to the [Appendix][1]
 
-	if you want to send custom messages with actions, please refer to [Send custom Message with actions][2]
+	if you want to send custom messages with actions, you have to make additional configuration in `AndroidManifest.xml`, please refer to [Send custom Message with actions][2] 
 
  * SDK Initialization
  
