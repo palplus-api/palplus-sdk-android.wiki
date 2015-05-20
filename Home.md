@@ -132,7 +132,7 @@ class SampleConnectionActivity extends MessengerBaseActivity {
 }
 ```
 
-If you are somehow unable to extend `MessengerBaseActivity`, you can implement your own using `MessengerActivityHelper`. Please refer to the source of `MessengerBaseActivity`.
+If you are somehow unable to extend `MessengerBaseActivity`, you can implement your own using `MessengerActivityHelper`. Please refer to the source of `MessengerBaseActivity`. Sources can be downloaded at [Latest Release](https://github.com/palplus-api/palplus-sdk-android/releases) named palplus-android-sdk-x.y.z-sources.jar.
 
 We also provide a `MessengerConnectButton` with the look and feel of Pal+ for you to use in your app.
 
