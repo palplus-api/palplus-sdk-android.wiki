@@ -234,9 +234,13 @@ In order for users to open your app after clicking on the message button, you ha
 
 #### Common Messenger API integration error
  
- * 
+ * error: `invalid app signature`
 
- * error: `cannot find app by return url`
+   Please check if you filled in the correct application signature in Pal+ developer console as in [Register App Key](RegisterAppKey)
+
+ * error: `invalid app key`
+
+   Please check if you use correct **app key** when initializing PalPlus with `PalPlus.init()`
 
 ## Forum API Usage
 
